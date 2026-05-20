@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Sugestão de atividade</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.5;
+        }
+        label { display: inline-block; width: 180px; margin-top: 8px; }
+        input { padding: 6px; margin-top: 8px; }
+        button { margin-top: 15px; padding: 8px 14px; cursor: pointer; }
+        #resultado { margin-top: 18px; font-size: 20px; font-weight: bold; }
+        #figura { margin-top: 12px; max-width: 320px; display: none; }
+    </style>
+    <script>
+        window.onload = inicio;
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', sugerirAtividade);
+        }
+
+        function sugerirAtividade() {
+            let temperatura = Number(document.getElementById('temperatura').value);
+            let vento = Number(document.getElementById('vento').value);
+            let umidade = Number(document.getElementById('umidade').value);
+            let resultado = document.getElementById('resultado');
+            let figura = document.getElementById('figura');
+
+            if (!Number.isFinite(temperatura) || !Number.isFinite(vento) || !Number.isFinite(umidade)) {
+                resultado.innerHTML = 'Digite valores numéricos válidos.';
+                figura.style.display = 'none';
+            } else if (temperatura > 28 && vento < 15 && umidade < 70) {
+                resultado.innerHTML = 'Sugestão: Piscina! Bora lá!';
+                figura.src = 'piscina.png';
+                figura.alt = 'Piscina';
+                figura.style.display = 'block';
+            } else if (temperatura > 20 && temperatura < 26 && vento < 20 && umidade < 80) {
+                resultado.innerHTML = 'Sugestão: Futebol! Bora jogar!';
+                figura.src = 'futebol.png';
+                figura.alt = 'Futebol';
+                figura.style.display = 'block';
+            } else if (temperatura > 18 && vento > 25 && umidade < 60) {
+                resultado.innerHTML = 'Sugestão: Empinar pipa! Bora voar!';
+                figura.src = 'pipa.png';
+                figura.alt = 'Empinar pipa';
+                figura.style.display = 'block';
+            } else if (temperatura < 15 || umidade > 85) {
+                resultado.innerHTML = 'Sugestão: Ver cinema! Bora ver filme!';
+                figura.src = 'cinema.png';
+                figura.alt = 'Cinema';
+                figura.style.display = 'block';
+            } else {
+                resultado.innerHTML = 'Nenhuma atividade encontrada para essas condições.';
+                figura.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Sugestão de atividade</h1>
+
+    <label for="temperatura">Temperatura (°C):</label>
+    <input type="text" id="temperatura"><br>
+
+    <label for="vento">Vento (km/h):</label>
+    <input type="text" id="vento"><br>
+
+    <label for="umidade">Umidade (%):</label>
+    <input type="text" id="umidade"><br>
+
+    <button id="botao">Mostrar sugestão</button>
+
+    <p id="resultado"></p>
+    <img src="" alt="" id="figura">
+</body>
+</html>

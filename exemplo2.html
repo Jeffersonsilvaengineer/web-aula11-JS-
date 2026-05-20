@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 2 - Chove?</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        img { margin-top: 15px; max-width: 300px; }
+    </style>
+    <script>
+        window.onload = inicio;
+        let ckb_chove;
+
+        function inicio() {
+            ckb_chove = document.getElementById('chove');
+            ckb_chove.addEventListener('click', verifica);
+            verifica();
+        }
+
+        function verifica() {
+            let imagem = document.getElementById('figura');
+
+            if (ckb_chove.checked) {
+                imagem.src = 'cinema.png';
+                imagem.alt = 'Sugestão: ver cinema';
+            } else {
+                imagem.src = 'futebol.png';
+                imagem.alt = 'Sugestão: jogar futebol';
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Está chovendo?</h1>
+    <input type="checkbox" id="chove">
+    <label for="chove">Sim</label>
+    <p>
+        <img src="" alt="" id="figura">
+    </p>
+</body>
+</html>

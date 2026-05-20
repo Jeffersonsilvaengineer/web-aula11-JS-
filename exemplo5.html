@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 5 - Clique do mouse</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .small { font: 12px Arial, sans-serif; fill: #0d47a1; }
+    </style>
+    <script>
+        window.onload = inicio;
+        let quadro;
+
+        function inicio() {
+            quadro = document.getElementById('quadro');
+            quadro.addEventListener('click', clicou);
+        }
+
+        function clicou(e) {
+            let area = quadro.getBoundingClientRect();
+            let x = Math.round(e.clientX - area.left);
+            let y = Math.round(e.clientY - area.top);
+
+            let marcador = `<circle cx="${x}" cy="${y}" r="4" fill="#d32f2f"></circle>`;
+            let texto = `<text x="${x + 8}" y="${y - 8}" class="small">${x},${y}</text>`;
+
+            quadro.innerHTML += marcador + texto;
+        }
+    </script>
+</head>
+<body>
+    <h1>Clique dentro do quadro</h1>
+    <svg width="300" height="200" xmlns="http://www.w3.org/2000/svg" id="quadro">
+        <rect x="0" y="0" width="300" height="200" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" />
+    </svg>
+</body>
+</html>
